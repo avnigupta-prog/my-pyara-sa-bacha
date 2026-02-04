@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kuchupuchu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f3;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+            color: #5c001e;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff4d6d; }
+        
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: #ff4d6d;
+            z-index: -1;
+            animation: move 6s linear infinite;
+        }
+        @keyframes move {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .btn-container { margin-top: 30px; position: relative; height: 100px; width: 300px; }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: absolute;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; left: 20px; }
+        #noBtn { background-color: #808080; color: white; right: 20px; }
+
+        .hidden { display: none; opacity: 0; transition: opacity 1s; }
+        .visible { display: block !important; opacity: 1; }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .gift-box {
+            width: 120px;
+            height: 100px;
+            background: #ff4d6d;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: #ffb3c1;
+        }
+
+        .surprise-box {
+            background: #ffe5ec;
+            padding: 15px;
+            margin: 10px;
+            border-left: 5px solid #ff4d6d;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        img.us-photo {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            border: 8px solid #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .hindi-text {
+            font-size: 1.4rem;
+            color: #ff4d6d;
+            line-height: 1.6;
+            font-weight: bold;
+            white-space: pre-wrap;
+        }
+
+        .letter-content {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            padding: 15px;
+            background: #fff;
+            border: 1px dashed #ff4d6d;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" preload="auto">
+        <source src="Dil Kaa Jo Haal Hai Besharam 128 Kbps.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="section1" class="container">
+        <h1>Arhan, will you be my valentine?</h1>
+        <div class="btn-container">
+            <button id="yesBtn" class="btn" onclick="sayYes()">Yes</button>
+            <button id="noBtn" class="btn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="section2" class="container hidden">
+        <div class="card">
+            <img src="https://media.tenor.com/7S8fQ-M7KFAAAAAi/teddy-bears-kissing.gif" alt="Teddy Kissing" width="200">
+            <h2>yaya you made my day baby</h2>
+            <p>I have something special for you. Open the box!</p>
+            <div class="gift-box" onclick="openGift()">OPEN ME 🎁</div>
+        </div>
+    </div>
+
+    <div id="section3" class="container hidden">
+        <div class="card">
+            <h3>Your Favorite Things! ✨</h3>
+            <p>🏀 Basketball | ❤️ avni | 💋 kisses | 👟 nike shoes</p>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            
+            <div class="surprise-box" onclick="toggleSurprise('surp1')">Surprise 1 (Click)</div>
+            <div id="surp1" class="hidden letter-content">"sorry arhan i am very sorry for not becoming your fav person but ik i am the only person beside your family who loves youu more than you could imagine, who loves you like her own child and gonna love you till the day i die."</div>
+            
+            <div class="surprise-box" onclick="toggleSurprise('surp2')">Surprise 2 (Click)</div>
+            <div id="surp2" class="hidden letter-content">"ik you are going from lot of stuggles and bad things and maybe i am the reason for those but i don't want to ruin your life i want to love you just as you are thats why i am putting this much efforts for you.you are the only one for whom i will leave everything behind and be ready to live with you for the rest of my life"</div>
+            
+            <div class="surprise-box" onclick="toggleSurprise('surp3')">Surprise 3 (Click)</div>
+            <div id="surp3" class="hidden letter-content">"dear my kuchupuchuu rushan. i loveee youuu sooo muchh my babyy my sun moon star , i am always there for you whenever you need me i am not gonna leave you no matter .you are the bestest guy i have ever met in my life. you are the only reason for my happinness and smile on my face. you are my permanent sukoon.you are everything for me , you are my whole world . i just want to say you sorry for whatever i have done it was never my intention to hurt you. i promise i will lose my weight i will be imperfectly perfect for you. i will change myself for you i promise but please don't leave me i can't live without you. you promised me to be with me forever and ever please don't break it ever. i will study hard and let you study to i will not annoy you promise but please love me like you always doo..you are the only one for whom i will shed tears and blood both. i will never break your trust again and your parents trust from you and they lovee youu so muchh and loveeeeee youuuu sooo muchhh arhannnn my babyyy"</div>
+            
+            <button class="btn" style="position: static; margin-top: 20px; background: #ff4d6d; color:white; width: 100%;" onclick="showFinal()">Last gift for my baby</button>
+        </div>
+    </div>
+
+    <div id="section4" class="container hidden">
+        <div class="card">
+            <img src="us.jpg" alt="Our Picture" class="us-photo">
+            <p class="hindi-text">किसे पाछे इतने ना फिरे
+जितने तेरे पीछे भटक रहे हैं
+ला के छती से कह दे ना I LOVE YOU
+छोरे तेरे के सांस अटक रहे हैं</p>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // No Button logic
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            const btn = document.getElementById('noBtn');
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Logic to play music and transition
+        function sayYes() {
+            const music = document.getElementById('mySong');
+            music.play().catch(e => console.log("Audio play blocked by browser. Interaction required."));
+            
+            document.getElementById('section1').classList.add('hidden');
+            document.getElementById('section2').classList.remove('hidden');
+            document.getElementById('section2').classList.add('visible');
+        }
+
+        function openGift() {
+            document.getElementById('section2').classList.add('hidden');
+            document.getElementById('section3').classList.remove('hidden');
+            document.getElementById('section3').classList.add('visible');
+        }
+
+        function toggleSurprise(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('visible');
+        }
+
+        function showFinal() {
+            document.getElementById('section3').classList.add('hidden');
+            document.getElementById('section4').classList.remove('hidden');
+            document.getElementById('section4').classList.add('visible');
+        }
+    </script>
+</body>
+</html>
